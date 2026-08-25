@@ -1,0 +1,28 @@
+1 first of all create a folder 
+2 name the folder as u want 
+3 open terminal and paste ' python -m venv env '
+4 run .\env\Scripts\Activate.ps1 =>{for powershell}
+	env\Scripts\activate.bat =>{for cmd}
+
+
+5 run pip install "fastapi[standard]"
+6 run pip install "uvicorn[standard]"
+
+from fastapi import FastAPI
+
+app = FastAPI()
+
+@app.get("/")
+def read_root():
+    return {"Hello": "World"}
+
+// for start of server 
+uvicorn main:app --reload
+
+....................................................................................
+.........................................NOTES......................................
+....................................................................................
+
+QUERY PARAMS
+http://127.0.0.1:8000/products?id=1&title=mackbook&count=10
+
